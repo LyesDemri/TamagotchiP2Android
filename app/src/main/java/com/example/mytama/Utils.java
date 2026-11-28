@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import android.net.Uri;
 import android.media.AudioAttributes;
 import android.media.AudioAttributes.Builder;
+import android.os.Build;
 
 public class Utils 
 {
@@ -46,14 +47,15 @@ public class Utils
     return index;
   }
   
-  public static void notifyUser(String msg, String sound) {
+  public static void notifyUser(String msg, int sound) {
     try {
     if (!MainActivity.permissionsObtained)  return;
-    if (!MainActivity.isOpen||true) {
-      NotificationChannel channel = new NotificationChannel("tamagotchi_id", "Tamagotchi Alerts", NotificationManager.IMPORTANCE_HIGH);
-      channel.setSound(Uri.parse("android.resource://" + MainActivity.context.getPackageName() + "/raw/call"), new AudioAttributes.Builder().build());
+      String channelName = sound + "_channel";
+      if (!MainActivity.isOpen||true) {
+      NotificationChannel channel = new NotificationChannel(channelName, "Tamagotchi Alerts", NotificationManager.IMPORTANCE_HIGH);
+      channel.setSound(Uri.parse("android.resource://" + MainActivity.context.getPackageName() + "/" + sound), new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
       MainActivity.notificationManager.createNotificationChannel(channel);
-      Notification.Builder notiBuilder = new Notification.Builder(MainActivity.context, "tamagotchi_id");
+      Notification.Builder notiBuilder = new Notification.Builder(MainActivity.context, channelName);
       notiBuilder.setContentTitle("MyTama");
       notiBuilder.setContentText(msg);
       notiBuilder.setSmallIcon(R.drawable.face_icon);
@@ -65,7 +67,6 @@ public class Utils
       Notification noti = notiBuilder.build();
       MainActivity.notificationManager.notify(counter, noti);
       counter++;
-      Sounds.playSound(sound);
       Tama.notificationsSent++;
     }
     } catch (Exception e) {

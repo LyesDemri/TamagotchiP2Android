@@ -26,7 +26,7 @@ public class MenuButtonB {
       Tama.synced = true;
       DataSaverLoader.saveData();
       DataSaverLoader.loadData();
-    if (Tama.timeSinceLeft < 0) Utils.notifyUser("Tama is in the future. Wait until " + TimeWizard.getTamagotchiTime(), "");
+    if (Tama.timeSinceLeft < 0) Utils.notifyUser("Tama is in the future. Wait until " + TimeWizard.getTamagotchiTime(), 0);
     }
   }
 }

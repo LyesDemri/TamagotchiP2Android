@@ -16,8 +16,7 @@ public class SantaHungryUpdater extends HungryUpdater {
           if (SantaTama.food > 0) {
             eatRandomAmount();
           } else {
-            Utils.notifyUser(Tama.name + " is hungry", "");
-            SantaTama.call();
+            SantaTama.call(Tama.name + " is hungry");
           }
         }
       }
@@ -26,8 +25,7 @@ public class SantaHungryUpdater extends HungryUpdater {
           || ((SantaTama.ttlhungryh < -6*3600) && ((SantaTama.ttlhungryh%(-3600)) == 0))) //after that, sulk after 1 hr
         && !Tama.sleeping) {
       SantaTama.sulking = true;
-      SantaTama.call();
-      Utils.notifyUser(Tama.name + " is sulking", "");
+      SantaTama.call(Tama.name + " is sulking");
     }
     if (SantaTama.timeToEat == 0 && !Tama.sleeping) {
       eatRandomAmount();
@@ -46,7 +44,7 @@ public class SantaHungryUpdater extends HungryUpdater {
         MainActivity.state = "eating";
       }
       SantaTama.ttlhungryh = 3600; //find a better value and whether to keep this
-      Utils.notifyUser(Tama.name + " is eating", "");
+      Utils.notifyUser(Tama.name + " is eating", R.raw.santa_eating);
     }
     SantaTama.stomach += amount;
     SantaTama.food -= amount;

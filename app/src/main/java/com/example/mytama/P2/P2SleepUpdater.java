@@ -10,7 +10,7 @@ public class P2SleepUpdater extends SleepUpdater {
     if (Tama.t == Tama.timeToSleep) {
       Tama.sleeping = true;
       MainActivity.state = "idle";
-      Utils.notifyUser(Tama.name + " fell asleep", "call");
+      Utils.notifyUser(Tama.name + " fell asleep", R.raw.call);
       Tama.timeToSleep += 24*3600;
     } else if (Tama.t == Tama.timeToWake) {
       Tama.sleeping = false;

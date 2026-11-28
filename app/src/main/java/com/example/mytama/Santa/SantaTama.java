@@ -57,7 +57,7 @@ public class SantaTama extends Tama {
     ttlhungryh = 0;
     ttlhappyh = 0;
     timeToEat = 3600;
-    timeToSnack = 3600;
+    timeToSnack = 4200;
     distance = 0;
     
     TimeWizard.computeSleepWakeTimes(21,8);
@@ -78,7 +78,7 @@ public class SantaTama extends Tama {
     steps = 0;
     
     MainActivity.menu_index = 0;
-    ttleave = 5*3600;
+    ttleave = 5*3600+300;
     weight = 100;
     idealWeight = 5;
     age = 100;
@@ -116,7 +116,7 @@ public class SantaTama extends Tama {
     SantaDyingPainter.prepareAnimation();
     MainActivity.state = "dying";
     Tama.isAlive = false;
-    Utils.notifyUser(Tama.name + " returned home", "");
+    Utils.notifyUser(Tama.name + " returned home", R.raw.santa_dying);
   }
   
   public static void runEnding() {
@@ -126,13 +126,13 @@ public class SantaTama extends Tama {
     }
   }
   
-  public static void call() {
+  public static void call(String msg) {
     int day = TimeWizard.getTamagotchiDay();
     int month = TimeWizard.getTamagotchiMonth();
     if (day >= 17 && day <= 24 && month == 12)
-      Sounds.playSound("cabin_exit");
+      Utils.notifyUser(msg, R.raw.cabin_exit);
     else
-      Sounds.playSound("santa_call_sound");
+      Utils.notifyUser(msg, R.raw.santa_call_sound);
   }
   
   public static void receiveObject(int receivedObjectIndex) {

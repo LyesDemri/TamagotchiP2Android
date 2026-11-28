@@ -16,7 +16,7 @@ public class SantaGame {
     double x = Math.random();
     try {
     if (x > chimneyLuck[selectedChimney]) {
-      if (x > 0.99 && AdventCalendar.visitedEveryDay() && SantaTama.age >= 102) {
+      if (x > 0.98 && AdventCalendar.visitedEveryDay() && SantaTama.age >= 102) {
         result = "object";
         int k;
         if (SantaTama.age < 107) k = 3;
@@ -31,6 +31,7 @@ public class SantaGame {
       }
       SantaTama.happy = Math.min(SantaTama.happy + 1, 4);
       SantaTama.ttlhappyh = 3600;
+      SantaTama.timeToSnack = 4200;
     } else {
       result = "soot";
     }

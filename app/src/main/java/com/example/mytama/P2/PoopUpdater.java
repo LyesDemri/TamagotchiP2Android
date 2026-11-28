@@ -18,7 +18,7 @@ public class PoopUpdater {
         P2Tama.tsd++;
       if (P2Tama.tsd == 12*3600 && !P2Tama.sick){
         P2Tama.sick = true;
-        if (!P2Tama.sleeping) Utils.notifyUser(Tama.name + " is sick!", "call");
+        if (!P2Tama.sleeping) Utils.notifyUser(Tama.name + " is sick!", R.raw.call);
       }
     }
   }

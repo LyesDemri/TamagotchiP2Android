@@ -41,7 +41,7 @@ public class MyForegroundService extends Service {
     }
     
     public void onDestroy(){
-        Utils.notifyUser("Service has been destroyed", "");
+        Utils.notifyUser("Service has been destroyed", 0);
         isRunning = false;
     }
     

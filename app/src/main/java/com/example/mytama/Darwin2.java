@@ -109,8 +109,7 @@ public class Darwin2 {
     Graphics.clearCharacterGraphics();
     Graphics.loadCharacterGraphics();
     Tama.x = 16 - Tama.W/2;
-    Sounds.playSound("evolve_sound");
-    Utils.notifyUser(Tama.name + " evolved into " + Tama.character, "evolve_sound");
+    Utils.notifyUser(Tama.name + " evolved into " + Tama.character, R.raw.evolve_sound);
     } catch (Exception e) {
       Sounds.playSound("bad_sound");
       Printer.log("Error evolving character");

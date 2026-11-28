@@ -13,8 +13,7 @@ public class Cabin {
         MainActivity.state = "idle";
         Tama.x = 12;
         Tama.y = 0;
-        SantaTama.call();
-        Utils.notifyUser(Tama.name + " got out of his cabin!", "");
+        SantaTama.call(Tama.name + " got out of his cabin!");
       }
     }
   }

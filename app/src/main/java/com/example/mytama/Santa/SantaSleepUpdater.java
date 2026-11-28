@@ -4,7 +4,7 @@ public class SantaSleepUpdater extends SleepUpdater {
   public static void update() {
     if (Tama.t == Tama.timeToSleep) {
       Tama.sleeping = true;
-      Utils.notifyUser(Tama.name + " fell asleep", "");
+      //SantaTama.call(Tama.name + " fell asleep");
       Tama.timeToSleep += 24*3600;
     } else if (Tama.t == Tama.timeToWake) {
       Tama.sleeping = false;

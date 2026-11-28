@@ -10,7 +10,7 @@ public class P2HungryUpdater extends HungryUpdater {
       if (Tama.timeSinceHungry == 24*3600) {
         MainActivity.state = "dead";
         Tama.isAlive = false;
-        Utils.notifyUser(Tama.name + " died of hunger", "call");
+        Utils.notifyUser(Tama.name + " died of hunger", R.raw.call);
       }
     }
     Tama.timeSinceHungryChanged++;
@@ -20,8 +20,7 @@ public class P2HungryUpdater extends HungryUpdater {
         Tama.timeSinceHungryChanged = 0;
       } else {
         Tama.isCalling = true;
-        Sounds.playSound("call");
-        Utils.notifyUser(Tama.name + " is hungry", "call");
+        Utils.notifyUser(Tama.name + " is hungry", R.raw.call);
       }
     }
   }

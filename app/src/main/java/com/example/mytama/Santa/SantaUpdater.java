@@ -33,8 +33,7 @@ public class SantaUpdater extends Updater  {
         SantaTama.arrivedOnTime = true;
       }
       if (Tama.age >= 111 && !SantaTama.endingPlayed) {
-        Utils.notifyUser(Tama.name + " is delivering the presents!", "");
-        Sounds.playSound("cabin_exit");
+        Utils.notifyUser(Tama.name + " is delivering the presents!", R.raw.cabin_exit);
         SantaTama.runEnding();
       }
     }
@@ -61,8 +60,7 @@ public class SantaUpdater extends Updater  {
       }
     } else {
       if (SantaTama.ttleave == 0) {
-        SantaTama.call();
-        Utils.notifyUser(Tama.name + " fled!", "");
+        SantaTama.call(Tama.name + " fled!");
         if (MainActivity.isOpen) {
           SuperKuchipatchiPainter.initializeAnimation("leaving");
           MainActivity.state = "leaving";
@@ -75,11 +73,10 @@ public class SantaUpdater extends Updater  {
   public static void updateSulking(){
     if (!SantaTama.sulking) {
       //if we're not sulking, see if we should sulk
-      if (!(Tama.t % 3600 == 0)) return;
+      if (!(Tama.t % 3900 == 0)) return;
       double x = Math.random();
       if (x < (0.05 + (SantaTama.weight - 100)/100)) {
-        Utils.notifyUser(Tama.name + " is sulking", "");
-        SantaTama.call();
+        SantaTama.call(Tama.name + " is sulking");
         SantaTama.sulking = true;
         SantaTama.timeSinceSulking = 0;
       }
@@ -94,8 +91,7 @@ public class SantaUpdater extends Updater  {
         //after 1 hour
         if (SantaTama.tier > -4) {
           //leave
-          Utils.notifyUser(Tama.name + " fled!", "");
-          SantaTama.call();
+          SantaTama.call(Tama.name + " fled!");
           SantaTama.ttleave = 0;
           SuperKuchipatchiPainter.initializeAnimation("leaving");
           MainActivity.state = "leaving";

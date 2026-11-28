@@ -13,8 +13,7 @@ public class P2Egg {
         MainActivity.state = "idle";
         Tama.x = 12;
         Tama.y = 8;
-        Sounds.playSound("call");
-        Utils.notifyUser("The egg has hatched!", "call");
+        Utils.notifyUser("The egg has hatched!", R.raw.call);
       }
     }
   }

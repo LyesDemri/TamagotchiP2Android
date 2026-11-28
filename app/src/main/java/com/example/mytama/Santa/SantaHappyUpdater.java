@@ -14,8 +14,7 @@ public class SantaHappyUpdater extends HappyUpdater {
           if (SantaTama.snacks > 0) {
             eatRandomAmount();
           } else {
-            Utils.notifyUser(Tama.name + " is bored", "");
-            SantaTama.call();
+            SantaTama.call(Tama.name + " is bored");
           }
         }
       }
@@ -24,12 +23,11 @@ public class SantaHappyUpdater extends HappyUpdater {
           || ((SantaTama.ttlhappyh < -6*3600) && ((SantaTama.ttlhappyh%(-3600)) == 0))) //after that, sulk after 1 hr
         && !Tama.sleeping) {
       SantaTama.sulking = true;
-      Utils.notifyUser(SantaTama.name + " is sulking", "santa_call_sound");
-      SantaTama.call();
+      SantaTama.call(SantaTama.name + " is sulking");
     }
     if (SantaTama.timeToSnack == 0) {
       eatRandomAmount();
-      SantaTama.timeToSnack = 3600;
+      SantaTama.timeToSnack = 4200;
     }
   }
   
@@ -44,7 +42,7 @@ public class SantaHappyUpdater extends HappyUpdater {
         Animations.animation_counter = 7;
       }
       SantaTama.ttlhappyh = 3600;//find a better value and whether to keep this
-      Utils.notifyUser(SantaTama.name + " is eating", "");
+      Utils.notifyUser(SantaTama.name + " is eating", R.raw.santa_eating);
     }
     SantaTama.happy += amount;
     SantaTama.snacks -= amount;

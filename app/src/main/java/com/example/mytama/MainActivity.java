@@ -104,7 +104,7 @@ public class MainActivity extends Activity {
       Animations.loadAnimations();
     } catch (Exception e) {
       Printer.print("Error in onCreate()" + e.getMessage());
-      Utils.notifyUser("Error in MainActivity.onCreate()" + e.getMessage(), "");
+      Utils.notifyUser("Error in MainActivity.onCreate()" + e.getMessage(), 0);
     }
   }
   
@@ -136,7 +136,7 @@ public class MainActivity extends Activity {
       }
     } catch (Exception e) {
       Printer.print("Error in onResume()" + e.getMessage());
-      Utils.notifyUser("Error in MainActivity.onResume(): " + e.getMessage(), "");
+      Utils.notifyUser("Error in MainActivity.onResume(): " + e.getMessage(), 0);
     }
     isOpen = true;
   }
